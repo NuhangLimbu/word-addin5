@@ -1,24 +1,20 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    port: 3000
-  },
   build: {
     outDir: 'dist',
     rollupOptions: {
       input: {
-        taskpane: './public/taskpane.html'
-      },
-      output: {
-        entryFileNames: 'assets/[name]-[hash].js',
-        chunkFileNames: 'assets/[name]-[hash].js',
-        assetFileNames: 'assets/[name]-[hash].[ext]'
+        main: path.resolve(__dirname, 'index.html') // or 'public/taskpane.html'
       }
     }
   },
-  base: '/', // Important for Render
-  publicDir: 'public'
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    }
+  }
 })
