@@ -1,19 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1">
-  <Id>12345678-1234-1234-1234-123456789012</Id>
-  <Version>1.0.0</Version>
-  <ProviderName>Your Company</ProviderName>
-  <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="Word Automator" />
-  <Description DefaultValue="Automate repetitive writing tasks in Word" />
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="TaskPaneApp">
   
+  <!-- Generate a REAL GUID - Use: https://www.guidgenerator.com/online-guid-generator.aspx -->
+  <Id>550DC6A3-911A-4F61-A4B3-7E6F8D9A0B1C</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Word Automator</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  
+  <!-- Display Name -->
+  <DisplayName DefaultValue="Word Automator" />
+  <Description DefaultValue="Automate writing tasks in Word - Summarize, Auto-correct, Fill templates"/>
+  
+  <!-- Icon URL (optional) -->
+  <IconUrl DefaultValue="https://word-addin5-3.onrender.com/assets/icon-32.png"/>
+  
+  <!-- Host -->
   <Hosts>
-    <Host Name="Document" />
+    <Host Name="Document"/>
   </Hosts>
   
+  <!-- REQUIRED: Your Render URL -->
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html" />
+    <SourceLocation DefaultValue="https://word-addin5-3.onrender.com/taskpane.html"/>
   </DefaultSettings>
   
+  <!-- Permissions -->
   <Permissions>ReadWriteDocument</Permissions>
+  
+  <!-- Support URL -->
+  <SupportUrl DefaultValue="https://github.com/NuhangLimbu/word-addin5"/>
+  
+  <!-- Required domain -->
+  <AppDomains>
+    <AppDomain>https://word-addin5-3.onrender.com</AppDomain>
+  </AppDomains>
+  
 </OfficeApp>
