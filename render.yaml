@@ -1,26 +1,11 @@
 services:
   - type: web
-    name: word-automator
+    name: word-addin
     runtime: node
-    buildCommand: npm run render-build
+    buildCommand: npm run render:build
     startCommand: npm start
     envVars:
-      - key: NODE_VERSION
-        value: 18.17.0
+      - key: NODE_ENV
+        value: production
     healthCheckPath: /
     autoDeploy: true
-    env: node
-    disk:
-      name: word-automator-data
-      mountPath: /data
-      sizeGB: 1
-
-  # Optional: Add a background worker for AI processing
-  # - type: worker
-  #   name: word-automator-worker
-  #   runtime: node
-  #   buildCommand: npm install
-  #   startCommand: node worker.js
-  #   envVars:
-  #     - key: OPENAI_API_KEY
-  #       sync: false

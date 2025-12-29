@@ -1,23 +1,21 @@
-import express from 'express';
+\import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Serve static files from dist folder (Vite build)
-app.use(express.static(path.join(__dirname, 'dist')));
+// Serve static files
+app.use(express.static('dist'));
 
-// Serve the main HTML file
+// Handle all routes
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'taskpane.html'));
 });
 
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
-  console.log(`🌐 Open: http://localhost:${PORT}`);
 });
